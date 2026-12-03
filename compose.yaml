@@ -1,0 +1,84 @@
+x-flink: &flink
+  image: flink@sha256:a1e5082748388267468d8febe52b22c50f13231d7796be98a6d040cd151dccfd
+  pull_policy: never
+  memswap_limit: 3g
+  pids_limit: 384
+  security_opt: [no-new-privileges:true]
+  volumes:
+    - ${BENCH_DIR}:/bench
+    - ./target/benchmark.jar:/app/benchmark.jar:ro
+
+services:
+  jm:
+    <<: *flink
+    command: jobmanager
+    cpus: 0.5
+    mem_limit: 1280m
+    memswap_limit: 1280m
+    ports: ["127.0.0.1::8081"]
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jm
+        jobmanager.bind-host: 0.0.0.0
+        jobmanager.memory.process.size: 1024m
+        rest.bind-address: 0.0.0.0
+        metrics.fetcher.update-interval: 2 s
+        state.checkpoints.num-retained: 2
+        jobmanager.scheduler: Default
+  tm:
+    <<: *flink
+    command: taskmanager
+    cpus: ${TM_CPU}
+    mem_limit: 3g
+    environment:
+      FLINK_ENV_JAVA_OPTS_TM: "-XX:ActiveProcessorCount=2 -XX:+UseG1GC -XX:ParallelGCThreads=2 -XX:ConcGCThreads=1"
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jm
+        taskmanager.bind-host: 0.0.0.0
+        taskmanager.numberOfTaskSlots: 8
+        taskmanager.memory.process.size: 2560m
+        taskmanager.memory.managed.size: 0b
+        taskmanager.memory.task.off-heap.size: 0b
+        taskmanager.memory.network.min: 256m
+        taskmanager.memory.network.max: 256m
+        taskmanager.memory.jvm-metaspace.size: 256m
+        taskmanager.memory.jvm-overhead.min: 256m
+        taskmanager.memory.jvm-overhead.max: 256m
+        taskmanager.memory.framework.heap.size: 128m
+        taskmanager.memory.framework.off-heap.size: 128m
+  kafka:
+    image: apache/kafka@sha256:5862db4a63a6dd7d46fd14771b10a1b39e069c2c47f17d8e4640f960720a0ead
+    pull_policy: never
+    cpus: 1.25
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    pids_limit: 256
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_LOG_RETENTION_MS: -1
+      KAFKA_LOG_SEGMENT_BYTES: 67108864
+      KAFKA_MIN_INSYNC_REPLICAS: 1
+      KAFKA_HEAP_OPTS: -Xms640m -Xmx640m
+  client:
+    <<: *flink
+    entrypoint: [sleep, infinity]
+    user: "${BENCH_UID}:${BENCH_GID}"
+    cpus: 1
+    mem_limit: 768m
+    memswap_limit: 768m
+volumes:
+  kafka-data:

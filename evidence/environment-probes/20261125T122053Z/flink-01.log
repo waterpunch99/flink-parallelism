@@ -1,0 +1,8 @@
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+100000 100000
+3221225472
+Starting standalonesession daemon on host ca423b36b172.
+Starting taskexecutor daemon on host ca423b36b172.
+

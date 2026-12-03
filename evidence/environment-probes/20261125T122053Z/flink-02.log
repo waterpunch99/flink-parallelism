@@ -1,0 +1,175 @@
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+100000 100000
+3221225472
+Starting standalonesession daemon on host 420f1d5600cb.
+Starting taskexecutor daemon on host 420f1d5600cb.
+
+==> log/flink--standalonesession-0-420f1d5600cb.log <==
+2026-11-25 12:37:09,505 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     -D
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     jobmanager.memory.off-heap.size=134217728b
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     -D
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     jobmanager.memory.jvm-overhead.min=201326592b
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     -D
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     jobmanager.memory.jvm-metaspace.size=268435456b
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     -D
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     jobmanager.memory.heap.size=469762048b
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     -D
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     jobmanager.memory.jvm-overhead.max=201326592b
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     --configDir
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     /opt/flink/conf
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     --executionMode
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     cluster
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     -Drest.bind-address=127.0.0.1
+2026-11-25 12:37:09,506 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     -Djobmanager.bind-host=127.0.0.1
+2026-11-25 12:37:09,507 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     -Dtaskmanager.bind-host=127.0.0.1
+2026-11-25 12:37:09,507 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     -Dtaskmanager.host=localhost
+2026-11-25 12:37:09,507 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     -Djobmanager.memory.process.size=1024m
+2026-11-25 12:37:09,507 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     --host
+2026-11-25 12:37:09,507 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     -Djobmanager.rpc.address=localhost
+2026-11-25 12:37:09,507 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     --webui-port
+2026-11-25 12:37:09,507 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -     -Drest.address=localhost
+2026-11-25 12:37:09,507 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] -  Classpath: /opt/flink/lib/flink-cep-1.20.5.jar:/opt/flink/lib/flink-connector-files-1.20.5.jar:/opt/flink/lib/flink-csv-1.20.5.jar:/opt/flink/lib/flink-json-1.20.5.jar:/opt/flink/lib/flink-scala_2.12-1.20.5.jar:/opt/flink/lib/flink-table-api-java-uber-1.20.5.jar:/opt/flink/lib/flink-table-planner-loader-1.20.5.jar:/opt/flink/lib/flink-table-runtime-1.20.5.jar:/opt/flink/lib/log4j-1.2-api-2.24.3.jar:/opt/flink/lib/log4j-api-2.24.3.jar:/opt/flink/lib/log4j-core-2.24.3.jar:/opt/flink/lib/log4j-slf4j-impl-2.24.3.jar:/opt/flink/lib/flink-dist-1.20.5.jar::::
+2026-11-25 12:37:09,507 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] - --------------------------------------------------------------------------------
+2026-11-25 12:37:09,508 INFO  org.apache.flink.runtime.entrypoint.ClusterEntrypoint        [] - Registered UNIX signal handlers for [TERM, HUP, INT]
+2026-11-25 12:37:09,513 ERROR org.apache.flink.runtime.entrypoint.ClusterEntrypointUtils   [] - Could not parse command line arguments [-D, jobmanager.memory.off-heap.size=134217728b, -D, jobmanager.memory.jvm-overhead.min=201326592b, -D, jobmanager.memory.jvm-metaspace.size=268435456b, -D, jobmanager.memory.heap.size=469762048b, -D, jobmanager.memory.jvm-overhead.max=201326592b, --configDir, /opt/flink/conf, --executionMode, cluster, -Drest.bind-address=127.0.0.1, -Djobmanager.bind-host=127.0.0.1, -Dtaskmanager.bind-host=127.0.0.1, -Dtaskmanager.host=localhost, -Djobmanager.memory.process.size=1024m, --host, -Djobmanager.rpc.address=localhost, --webui-port, -Drest.address=localhost].
+org.apache.flink.runtime.entrypoint.FlinkParseException: Failed to parse the command line arguments.
+	at org.apache.flink.runtime.entrypoint.parser.CommandLineParser.parse(CommandLineParser.java:48) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.runtime.entrypoint.ClusterEntrypointUtils.parseParametersOrExit(ClusterEntrypointUtils.java:70) [flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.runtime.entrypoint.StandaloneSessionClusterEntrypoint.main(StandaloneSessionClusterEntrypoint.java:50) [flink-dist-1.20.5.jar:1.20.5]
+Caused by: org.apache.commons.cli.MissingArgumentException: Missing argument for option: h
+	at org.apache.commons.cli.DefaultParser.checkRequiredArgs(DefaultParser.java:231) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.commons.cli.DefaultParser.handleOption(DefaultParser.java:394) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.commons.cli.DefaultParser.handleShortAndLongOption(DefaultParser.java:513) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.commons.cli.DefaultParser.handleToken(DefaultParser.java:542) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.commons.cli.DefaultParser.parse(DefaultParser.java:712) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.commons.cli.DefaultParser.parse(DefaultParser.java:665) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.runtime.entrypoint.parser.CommandLineParser.parse(CommandLineParser.java:46) ~[flink-dist-1.20.5.jar:1.20.5]
+	... 2 more
+
+==> log/flink--taskexecutor-0-420f1d5600cb.log <==
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.runTaskManagerProcessSecurely(TaskManagerRunner.java:517) [flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.main(TaskManagerRunner.java:475) [flink-dist-1.20.5.jar:1.20.5]
+Caused by: java.lang.RuntimeException: java.net.UnknownHostException: 420f1d5600cb: 420f1d5600cb: Temporary failure in name resolution
+	at org.apache.flink.util.ExceptionUtils.rethrow(ExceptionUtils.java:321) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.util.function.FunctionUtils.lambda$uncheckedSupplier$4(FunctionUtils.java:114) ~[flink-dist-1.20.5.jar:1.20.5]
+	at java.base/java.util.Optional.orElseGet(Unknown Source) ~[?:?]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.getTaskManagerResourceID(TaskManagerRunner.java:759) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.startTaskManagerRunnerServices(TaskManagerRunner.java:208) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.start(TaskManagerRunner.java:295) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.runTaskManager(TaskManagerRunner.java:493) ~[flink-dist-1.20.5.jar:1.20.5]
+	... 5 more
+Caused by: java.net.UnknownHostException: 420f1d5600cb: 420f1d5600cb: Temporary failure in name resolution
+	at java.base/java.net.InetAddress.getLocalHost(Unknown Source) ~[?:?]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.lambda$getTaskManagerResourceID$7(TaskManagerRunner.java:763) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.util.function.FunctionUtils.lambda$uncheckedSupplier$4(FunctionUtils.java:112) ~[flink-dist-1.20.5.jar:1.20.5]
+	at java.base/java.util.Optional.orElseGet(Unknown Source) ~[?:?]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.getTaskManagerResourceID(TaskManagerRunner.java:759) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.startTaskManagerRunnerServices(TaskManagerRunner.java:208) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.start(TaskManagerRunner.java:295) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.runTaskManager(TaskManagerRunner.java:493) ~[flink-dist-1.20.5.jar:1.20.5]
+	... 5 more
+Caused by: java.net.UnknownHostException: 420f1d5600cb: Temporary failure in name resolution
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method) ~[?:?]
+	at java.base/java.net.InetAddress$PlatformNameService.lookupAllHostAddr(Unknown Source) ~[?:?]
+	at java.base/java.net.InetAddress.getAddressesFromNameService(Unknown Source) ~[?:?]
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(Unknown Source) ~[?:?]
+	at java.base/java.net.InetAddress.getAllByName0(Unknown Source) ~[?:?]
+	at java.base/java.net.InetAddress.getLocalHost(Unknown Source) ~[?:?]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.lambda$getTaskManagerResourceID$7(TaskManagerRunner.java:763) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.util.function.FunctionUtils.lambda$uncheckedSupplier$4(FunctionUtils.java:112) ~[flink-dist-1.20.5.jar:1.20.5]
+	at java.base/java.util.Optional.orElseGet(Unknown Source) ~[?:?]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.getTaskManagerResourceID(TaskManagerRunner.java:759) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.startTaskManagerRunnerServices(TaskManagerRunner.java:208) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.start(TaskManagerRunner.java:295) ~[flink-dist-1.20.5.jar:1.20.5]
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.runTaskManager(TaskManagerRunner.java:493) ~[flink-dist-1.20.5.jar:1.20.5]
+	... 5 more
+2026-11-25 12:37:13,723 INFO  org.apache.pekko.actor.CoordinatedShutdown                   [] - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+2026-11-25 12:37:13,796 INFO  org.apache.pekko.remote.RemoteActorRefProvider$RemotingTerminator [] - Shutting down remote daemon.
+2026-11-25 12:37:13,797 INFO  org.apache.pekko.remote.RemoteActorRefProvider$RemotingTerminator [] - Remote daemon shut down; proceeding with flushing remote transports.
+2026-11-25 12:37:13,810 INFO  org.apache.pekko.remote.RemoteActorRefProvider$RemotingTerminator [] - Remoting shut down.
+
+==> log/flink--standalonesession-0-420f1d5600cb.out <==
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+2026-11-25T12:37:09.196811143Z main ERROR Could not determine local host name java.net.UnknownHostException: 420f1d5600cb: 420f1d5600cb: Temporary failure in name resolution
+	at java.base/java.net.InetAddress.getLocalHost(Unknown Source)
+	at org.apache.logging.log4j.core.util.NetUtils.getHostname(NetUtils.java:71)
+	at org.apache.logging.log4j.core.util.NetUtils.getLocalHostname(NetUtils.java:56)
+	at org.apache.logging.log4j.core.LoggerContext.lambda$setConfiguration$2(LoggerContext.java:667)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(Unknown Source)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:667)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:762)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:784)
+	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:300)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:153)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:46)
+	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:138)
+	at org.apache.logging.log4j.spi.AbstractLoggerAdapter.getContext(AbstractLoggerAdapter.java:136)
+	at org.apache.logging.slf4j.Log4jLoggerFactory.getContext(Log4jLoggerFactory.java:58)
+	at org.apache.logging.log4j.spi.AbstractLoggerAdapter.getLogger(AbstractLoggerAdapter.java:46)
+	at org.apache.logging.slf4j.Log4jLoggerFactory.getLogger(Log4jLoggerFactory.java:32)
+	at org.slf4j.LoggerFactory.getLogger(LoggerFactory.java:363)
+	at org.slf4j.LoggerFactory.getLogger(LoggerFactory.java:388)
+	at org.apache.flink.runtime.entrypoint.ClusterEntrypoint.<clinit>(ClusterEntrypoint.java:122)
+Caused by: java.net.UnknownHostException: 420f1d5600cb: Temporary failure in name resolution
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.InetAddress$PlatformNameService.lookupAllHostAddr(Unknown Source)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(Unknown Source)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(Unknown Source)
+	at java.base/java.net.InetAddress.getAllByName0(Unknown Source)
+	... 19 more
+
+usage: StandaloneSessionClusterEntrypoint -c <configuration directory> [-D
+       <property=value>] [-h <hostname>] [-r <rest port>] [-x <execution mode>]
+     -c,--configDir <configuration directory>   Directory which contains the
+                                                configuration file
+                                                flink-conf.yml.
+     -D <property=value>                        use value for given property
+     -h,--host <hostname>                       Hostname for the RPC service.
+     -r,--webui-port <rest port>                Port for the rest endpoint and
+                                                the web UI.
+     -x,--executionMode <execution mode>        Deprecated option
+
+==> log/flink--taskexecutor-0-420f1d5600cb.out <==
+	at org.apache.pekko.event.LoggingAdapter.warning(Logging.scala:1358)
+	at org.apache.pekko.event.LoggingAdapter.warning$(Logging.scala:1358)
+	at org.apache.pekko.event.BusLogging.warning(Logging.scala:2018)
+	at org.apache.pekko.actor.CoordinatedShutdown.addCancellableJvmShutdownHook(CoordinatedShutdown.scala:880)
+	at org.apache.pekko.actor.CoordinatedShutdown$.initJvmHook(CoordinatedShutdown.scala:282)
+	at org.apache.pekko.actor.CoordinatedShutdown$.init(CoordinatedShutdown.scala:220)
+	at org.apache.pekko.actor.CoordinatedShutdown$.createExtension(CoordinatedShutdown.scala:201)
+	at org.apache.pekko.actor.CoordinatedShutdown$.createExtension(CoordinatedShutdown.scala:42)
+	at org.apache.pekko.actor.ActorSystemImpl.registerExtension(ActorSystem.scala:1175)
+	at org.apache.pekko.actor.ExtensionId.apply(Extension.scala:87)
+	at org.apache.pekko.actor.ExtensionId.apply$(Extension.scala:86)
+	at org.apache.pekko.actor.CoordinatedShutdown$.apply(CoordinatedShutdown.scala:42)
+	at org.apache.pekko.actor.ActorSystemImpl.terminate(ActorSystem.scala:1078)
+	at org.apache.flink.runtime.rpc.pekko.PekkoRpcService.lambda$closeAsync$5(PekkoRpcService.java:430)
+	at org.apache.flink.util.concurrent.FutureUtils.lambda$composeAfterwardsInternal$18(FutureUtils.java:624)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenCompleteStage(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.whenComplete(Unknown Source)
+	at org.apache.flink.util.concurrent.FutureUtils.composeAfterwardsInternal(FutureUtils.java:621)
+	at org.apache.flink.util.concurrent.FutureUtils.composeAfterwards(FutureUtils.java:590)
+	at org.apache.flink.runtime.rpc.pekko.PekkoRpcService.closeAsync(PekkoRpcService.java:428)
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.shutDownServices(TaskManagerRunner.java:405)
+	at org.apache.flink.util.concurrent.FutureUtils.lambda$composeAfterwardsInternal$18(FutureUtils.java:624)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenComplete(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.uniWhenCompleteStage(Unknown Source)
+	at java.base/java.util.concurrent.CompletableFuture.whenComplete(Unknown Source)
+	at org.apache.flink.util.concurrent.FutureUtils.composeAfterwardsInternal(FutureUtils.java:621)
+	at org.apache.flink.util.concurrent.FutureUtils.composeAfterwards(FutureUtils.java:590)
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.closeAsync(TaskManagerRunner.java:329)
+	at org.apache.flink.runtime.taskexecutor.TaskManagerRunner.lambda$new$0(TaskManagerRunner.java:181)
+	at org.apache.flink.util.ShutdownHookUtil.lambda$addShutdownHook$0(ShutdownHookUtil.java:39)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.net.UnknownHostException: 420f1d5600cb: Temporary failure in name resolution
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.InetAddress$PlatformNameService.lookupAllHostAddr(Unknown Source)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(Unknown Source)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(Unknown Source)
+	at java.base/java.net.InetAddress.getAllByName0(Unknown Source)
+	... 53 more
+
